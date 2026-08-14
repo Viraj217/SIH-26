@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICTE Approval Portal — AI & CV Powered Verification Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-badge">AICTE</div>
+        <div class="brand-text">
+          <h1>AI-Supported Approval Process Portal</h1>
+          <p>Automated Document Verification &bull; Spatial Dimension Tracking &bull; Anti-Spoof Inspection</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="status-indicator online"></span>
+        <span class="status-text">CV Engine: Active</span>
+        <span class="aph-badge">APH 2024-27</span>
+      </div>
+    </header>
+
+    <!-- METRICS BANNER -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-num" id="stat-total">1,420</span>
+        <span class="stat-label">Applications Processed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num accent-green" id="stat-verified">83.4%</span>
+        <span class="stat-label">Auto-Verified Rate</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num accent-amber" id="stat-deficiencies">236</span>
+        <span class="stat-label">Deficiencies Auto-Flagged</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num accent-blue" id="stat-time">1.4 hrs</span>
+        <span class="stat-label">Avg Decision Time</span>
+      </div>
+    </section>
+
+    <!-- TAB NAVIGATION -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="tab-blueprint">
+        <span class="tab-icon">📐</span> Blueprint & Area Scanner
+      </button>
+      <button class="tab-btn" data-tab="tab-ocr">
+        <span class="tab-icon">📄</span> Document OCR & Verification
+      </button>
+      <button class="tab-btn" data-tab="tab-photo">
+        <span class="tab-icon">📷</span> Photo Asset & Lab Counter
+      </button>
+      <button class="tab-btn" data-tab="tab-video">
+        <span class="tab-icon">🎥</span> EVC Video & Anti-Spoof
+      </button>
+      <button class="tab-btn" data-tab="tab-lab-compliance">
+        <span class="tab-icon">🔬</span> Unified Lab Compliance
+      </button>
+      <button class="tab-btn" data-tab="tab-evaluator">
+        <span class="tab-icon">⚖️</span> Evaluator Matchmaking
+      </button>
+    </nav>
+
+    <!-- TAB 1: BLUEPRINT SPATIAL PARSER -->
+    <main class="tab-content active" id="tab-blueprint">
+      <div class="grid-2col">
+        <div class="panel upload-panel">
+          <h3>Upload Architectural Floor Plan / Blueprint</h3>
+          <p class="panel-desc">OpenCV extracts room boundaries, calculates carpet area (m²), and verifies against AICTE APH Annexure-3 minimum area norms.</p>
+          
+          <div class="drop-zone" id="blueprint-drop">
+            <input type="file" id="blueprint-file" accept="image/*" />
+            <div class="drop-content">
+              <span class="upload-icon">📁</span>
+              <p>Drag & drop architectural blueprint image or <span class="browse-link">Browse</span></p>
+              <small>Supports PNG, JPG, JPEG architectural drawings</small>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-scan-blueprint">🔍 Run Spatial Area Inspection</button>
+        </div>
+
+        <div class="panel result-panel" id="blueprint-result">
+          <div class="empty-state">
+            <span>📐</span>
+            <p>Upload a floorplan to inspect room contours and compliance metrics.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: DOCUMENT OCR -->
+    <main class="tab-content" id="tab-ocr">
+      <div class="grid-2col">
+        <div class="panel upload-panel">
+          <h3>Upload Scanned Document / Land Deed / NOC</h3>
+          <p class="panel-desc">Performs blur detection (Laplacian variance), auto-deskew, denoise, and EasyOCR keyword extraction against AICTE requirements.</p>
+
+          <div class="drop-zone" id="ocr-drop">
+            <input type="file" id="ocr-file" accept="image/*" />
+            <div class="drop-content">
+              <span class="upload-icon">📄</span>
+              <p>Drag & drop scanned certificate or deed or <span class="browse-link">Browse</span></p>
+              <small>Supports PNG, JPG, PDF-images</small>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-scan-ocr">⚡ Preprocess & Run OCR Verification</button>
+        </div>
+
+        <div class="panel result-panel" id="ocr-result">
+          <div class="empty-state">
+            <span>📄</span>
+            <p>Upload a document to run sharpness check and regulatory OCR extraction.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: PHOTO ASSET & LAB COUNTER -->
+    <main class="tab-content" id="tab-photo">
+      <div class="grid-2col">
+        <div class="panel upload-panel">
+          <h3>Upload Facility / Laboratory Photograph</h3>
+          <p class="panel-desc">Uses YOLOv8 object detection to count active computer monitors, projectors, and seating capacity to satisfy Annexure-4 norms.</p>
+
+          <div class="form-group">
+            <label for="photo-room-type">Room Classification</label>
+            <select id="photo-room-type" class="select-input">
+              <option value="Computer Laboratory">Computer Laboratory (Min 20 PCs Norm)</option>
+              <option value="Smart Classroom">Smart Classroom (Min 1 Smart Board Norm)</option>
+            </select>
+          </div>
+
+          <div class="drop-zone" id="photo-drop">
+            <input type="file" id="photo-file" accept="image/*" />
+            <div class="drop-content">
+              <span class="upload-icon">📷</span>
+              <p>Drag & drop room/lab photo or <span class="browse-link">Browse</span></p>
+              <small>JPG, PNG showing laboratory or classroom</small>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-scan-photo">🎯 Run Hardware & Asset Detection</button>
+        </div>
+
+        <div class="panel result-panel" id="photo-result">
+          <div class="empty-state">
+            <span>🖥️</span>
+            <p>Upload a lab/classroom photo to detect computing units and smartboards.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 6: UNIFIED LAB COMPLIANCE -->
+    <main class="tab-content" id="tab-lab-compliance">
+      <div class="grid-2col">
+        <div class="panel upload-panel">
+          <h3>Unified Lab Compliance Report</h3>
+          <p class="panel-desc">Upload both a blueprint AND a room photo to get a combined AICTE compliance score. Spatial area + equipment adequacy = overall lab readiness.</p>
+
+          <div class="form-group">
+            <label for="lab-room-type">Room Classification</label>
+            <select id="lab-room-type" class="select-input">
+              <option value="Computer Laboratory">Computer Laboratory</option>
+              <option value="Smart Classroom">Smart Classroom</option>
+            </select>
+          </div>
+
+          <div class="drop-zone" id="lab-blueprint-drop" style="margin-bottom:12px;">
+            <input type="file" id="lab-blueprint-file" accept="image/*" />
+            <div class="drop-content">
+              <span class="upload-icon">📐</span>
+              <p>Upload <strong>Blueprint / Floor Plan</strong> or <span class="browse-link">Browse</span></p>
+            </div>
+          </div>
+
+          <div class="drop-zone" id="lab-photo-drop">
+            <input type="file" id="lab-photo-file" accept="image/*" />
+            <div class="drop-content">
+              <span class="upload-icon">📷</span>
+              <p>Upload <strong>Lab / Room Photo</strong> or <span class="browse-link">Browse</span></p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btn-lab-compliance" style="margin-top:12px;">🔬 Run Unified Lab Compliance Audit</button>
+        </div>
+
+        <div class="panel result-panel" id="lab-compliance-result">
+          <div class="empty-state">
+            <span>🔬</span>
+            <p>Upload both a blueprint and a room photo for unified compliance scoring.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 4: EVC VIDEO WALKTHROUGH & ANTI-SPOOF -->
+    <main class="tab-content" id="tab-video">
+      <div class="grid-2col">
+        <div class="panel upload-panel">
+          <h3>Upload EVC Walkthrough Video Clip</h3>
+          <p class="panel-desc">Evaluates video duration compliance (APH Clause 1.9) and applies 2D FFT frequency analysis to catch screen re-recording / Moire fraud.</p>
+
+          <div class="drop-zone" id="video-drop">
+            <input type="file" id="video-file" accept="video/*" />
+            <div class="drop-content">
+              <span class="upload-icon">🎥</span>
+              <p>Drag & drop EVC video (.mp4, .mov, .avi) or <span class="browse-link">Browse</span></p>
+              <small>Upload walkthrough clip for automated forensic audit</small>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-scan-video">🛡️ Run FFT Anti-Spoof Inspection</button>
+        </div>
+
+        <div class="panel result-panel" id="video-result">
+          <div class="empty-state">
+            <span>🎥</span>
+            <p>Upload a video clip to test for Moire pattern screen-capture fraud.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 5: EVALUATOR MATCHMAKING -->
+    <main class="tab-content" id="tab-evaluator">
+      <div class="panel full-panel">
+        <div class="panel-header-flex">
+          <div>
+            <h3>AI-Driven Scrutiny & EVC Evaluator Matchmaking</h3>
+            <p class="panel-desc">Calculates multi-criteria ranking: Domain Expertise (40%) + Workload Bandwidth (30%) + Proximity (20%) + Seniority (10%).</p>
+          </div>
+          <div class="form-row-inline">
+            <div class="form-group-inline">
+              <label>Applied Discipline</label>
+              <select id="eval-discipline" class="select-input">
+                <option value="Computer Science and Engineering">Computer Science & Engineering</option>
+                <option value="Electronics and Communication Engineering">Electronics & Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Management (MBA/PGDM)">Management (MBA/PGDM)</option>
+              </select>
+            </div>
+            <div class="form-group-inline">
+              <label>Applicant City</label>
+              <select id="eval-city" class="select-input">
+                <option value="Mumbai">Mumbai</option>
+                <option value="Pune">Pune</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Mangalore">Mangalore</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btn-match-evaluators">⚡ Match Optimal Experts</button>
+          </div>
+        </div>
+
+        <div id="evaluators-list" class="evaluators-grid">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>AICTE AI-Supported Approval Process Portal &bull; Prototype for Smart India Hackathon &bull; Built with OpenCV, EasyOCR, YOLOv8 & FastAPI</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
