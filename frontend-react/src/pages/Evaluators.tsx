@@ -34,11 +34,11 @@ export default function Evaluators() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-text-primary">Evaluator Matchmaking</h1>
-        <p className="text-text-secondary mt-1">Calculates multi-criteria ranking: Domain Expertise (40%) + Workload Bandwidth (30%) + Proximity (20%) + Seniority (10%).</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">Evaluator Allocation</h1>
+        <p className="text-text-secondary mt-1 text-sm">Multi-criteria ranking: Domain Expertise (40%) + Workload Bandwidth (30%) + Proximity (20%) + Seniority (10%).</p>
       </div>
 
-      <div className="panel p-5 flex flex-col md:flex-row items-end gap-4 bg-surface-elevated">
+      <div className="bg-surface-panel border border-border-default rounded-lg p-5 shadow-panel flex flex-col md:flex-row items-end gap-4">
         <div className="flex-1 w-full">
           <label className="block text-sm font-medium text-text-secondary mb-1.5">Applied Discipline</label>
           <select 
@@ -69,14 +69,14 @@ export default function Evaluators() {
         <button
           onClick={loadEvaluators}
           disabled={loading}
-          className="w-full md:w-auto px-6 bg-accent-blue hover:bg-accent-blue-dim text-white font-medium py-2 rounded-md transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full md:w-auto px-6 bg-accent-blue hover:opacity-90 text-white font-semibold py-2 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
         >
           <Search className="w-4 h-4" />
           Match Optimal Experts
         </button>
       </div>
 
-      {error && <ErrorState description={error} />}
+      {error && <ErrorState title="Error" description={error} />}
       
       {loading ? (
         <LoadingState title="Calculating optimal evaluator ranking..." />

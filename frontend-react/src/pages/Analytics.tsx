@@ -1,6 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import StatCard from '@/components/ui/StatCard';
-import { BarChart3 } from 'lucide-react';
+
 
 const volumeData = [
   { month: 'Jan', submitted: 120, verified: 90 },
@@ -19,15 +19,17 @@ const deficiencyData = [
   { name: 'Other', value: 5 },
 ];
 
-const COLORS = ['#ef4444', '#f59e0b', '#3b82f6', '#818cf8', '#64748b'];
+const COLORS = ['#C53030', '#B7791F', '#155EEF', '#16834B', '#8A94A6'];
 
 export default function Analytics() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-text-primary">System Analytics</h1>
-          <span className="demo-label">DEMO DATA</span>
+        <div className="flex items-center gap-3 mb-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">System Analytics</h1>
+          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-text-muted border border-border-default rounded bg-surface-elevated">
+            DEMO DATA
+          </span>
         </div>
         <p className="text-text-secondary mt-1">Simulated metrics dashboard for tracking processing volume and deficiency trends.</p>
       </div>
@@ -44,15 +46,15 @@ export default function Analytics() {
           <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={volumeData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#253047" vertical={false} />
-                <XAxis dataKey="month" stroke="#64748b" tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} />
-                <YAxis stroke="#64748b" tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} />
-                <Tooltip 
-                  contentStyle={{ backgroundColor: '#111318', borderColor: '#253047', color: '#e8edf5', borderRadius: '8px' }}
-                  itemStyle={{ color: '#e8edf5' }}
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                <XAxis dataKey="month" stroke="#8A94A6" tick={{ fill: '#5B6475', fontSize: 12 }} axisLine={false} tickLine={false} />
+                <YAxis stroke="#8A94A6" tick={{ fill: '#5B6475', fontSize: 12 }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E2E8F0', color: '#172033', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}
+                  itemStyle={{ color: '#172033' }}
                 />
-                <Bar dataKey="submitted" name="Submitted" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="verified" name="Auto-Verified" fill="#22c55e" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="submitted" name="Submitted" fill="#155EEF" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="verified" name="Auto-Verified" fill="#16834B" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -73,12 +75,12 @@ export default function Analytics() {
                   dataKey="value"
                   stroke="none"
                 >
-                  {deficiencyData.map((entry, index) => (
+                  {deficiencyData.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip 
-                  contentStyle={{ backgroundColor: '#111318', borderColor: '#253047', color: '#e8edf5', borderRadius: '8px' }}
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#FFFFFF', borderColor: '#E2E8F0', color: '#172033', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}
                 />
               </PieChart>
             </ResponsiveContainer>

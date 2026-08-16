@@ -38,8 +38,8 @@ export default function PhotoAnalyzer() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-text-primary">Photo Asset & Hardware Detector</h1>
-        <p className="text-text-secondary mt-1">Uses YOLOv8 object detection to count active computer monitors, projectors, and seating capacity to satisfy Annexure-4 norms.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">Infrastructure & Asset Audit</h1>
+        <p className="text-text-secondary mt-1 text-sm">Uses YOLOv8 object detection to count computing assets and seating capacity against AICTE Annexure-4 norms.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -71,7 +71,7 @@ export default function PhotoAnalyzer() {
             <button
               onClick={handleScan}
               disabled={!file || loading}
-              className="w-full mt-4 bg-accent-blue hover:bg-accent-blue-dim text-white font-medium py-2.5 rounded-md transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full mt-4 bg-accent-blue hover:opacity-90 text-white font-semibold py-2.5 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
             >
               <Camera className="w-4 h-4" />
               {loading ? 'Running YOLOv8 Inference...' : 'Run Hardware Detection'}
@@ -81,7 +81,7 @@ export default function PhotoAnalyzer() {
 
         <div className="lg:col-span-2">
           {loading && <LoadingState title="Detecting monitors, laptops, smart boards, and seating units..." />}
-          {error && <ErrorState description={error} />}
+          {error && <ErrorState title="Error" description={error} />}
           {!loading && !error && !result && (
             <EmptyState 
               title="Awaiting Photograph" 
@@ -92,9 +92,9 @@ export default function PhotoAnalyzer() {
 
           {result && !loading && !error && (
             <div className="space-y-6">
-              <div className="panel p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-surface-panel border border-border-default rounded-lg p-5 shadow-panel flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-text-primary">{result.room_type} — Hardware & Asset Audit</h3>
+                  <h3 className="text-lg font-semibold text-brand-navy">{result.room_type} — Asset Audit</h3>
                   <p className="text-sm text-text-secondary mt-1">{result.aph_norm_reference}</p>
                 </div>
                 {result.status === 'INVALID_PHOTO' ? (
@@ -116,9 +116,9 @@ export default function PhotoAnalyzer() {
                 />
               )}
 
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <MetricCard 
-                  label="PCs Detected" 
+                  label="Computing Devices" 
                   value={
                     <span>
                       {result.detected_pcs_count}
@@ -128,16 +128,58 @@ export default function PhotoAnalyzer() {
                   color={result.is_compliant ? 'green' : 'amber'} 
                   highlight 
                 />
-                <MetricCard label="Min Required (AICTE)" value={result.required_pcs_min} />
-                <MetricCard label="Seating Capacity" value={result.seating_capacity_estimate} color="blue" />
+                <MetricCard label="Seating Units" value={result.seating_capacity_estimate} color="blue" />
                 <MetricCard label="Projectors" value={result.detected_projectors} color="blue" />
-                <MetricCard label="Whiteboard" value={result.whiteboard_detected ? 'Yes' : 'No'} color={result.whiteboard_detected ? 'green' : 'neutral'} />
-                <MetricCard label="Compliance" value={result.is_compliant ? 'Passed' : 'Deficient'} color={result.is_compliant ? 'green' : 'amber'} />
+                <MetricCard label="Whiteboards" value={result.whiteboard_detected ? 1 : 0} color={result.whiteboard_detected ? 'green' : 'neutral'} />
+              </div>
+
+              <div className="bg-surface-panel border border-border-default rounded-lg shadow-panel overflow-hidden">
+                <div className="p-4 border-b border-border-default bg-surface-elevated">
+                  <h4 className="font-semibold text-text-primary text-sm">Asset Detection Breakdown</h4>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left">
+                    <thead>
+                      <tr className="border-b border-border-default bg-surface-base">
+                        <th className="px-6 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Asset Category</th>
+                        <th className="px-6 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Detected</th>
+                        <th className="px-6 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Required</th>
+                        <th className="px-6 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border-default">
+                      <tr className="hover:bg-surface-elevated transition-colors">
+                        <td className="px-6 py-4 text-sm font-medium text-text-primary">Computing Devices</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">{result.detected_pcs_count} detected</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">{result.required_pcs_min} required</td>
+                        <td className="px-6 py-4"><StatusBadge status={result.detected_pcs_count >= result.required_pcs_min ? 'compliant' : 'deficient'} /></td>
+                      </tr>
+                      <tr className="hover:bg-surface-elevated transition-colors">
+                        <td className="px-6 py-4 text-sm font-medium text-text-primary">Seating Capacity</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">{result.seating_capacity_estimate} detected</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">-</td>
+                        <td className="px-6 py-4"><StatusBadge status="verified" /></td>
+                      </tr>
+                      <tr className="hover:bg-surface-elevated transition-colors">
+                        <td className="px-6 py-4 text-sm font-medium text-text-primary">Projectors</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">{result.detected_projectors} detected</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">Optional</td>
+                        <td className="px-6 py-4"><StatusBadge status={result.detected_projectors > 0 ? 'compliant' : 'demo'} /></td>
+                      </tr>
+                      <tr className="hover:bg-surface-elevated transition-colors">
+                        <td className="px-6 py-4 text-sm font-medium text-text-primary">Whiteboard</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">{result.whiteboard_detected ? 1 : 0} detected</td>
+                        <td className="px-6 py-4 text-sm text-text-secondary">1 required</td>
+                        <td className="px-6 py-4"><StatusBadge status={result.whiteboard_detected ? 'compliant' : 'deficient'} /></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               {result.workstations && (
-                <div className="panel p-5">
-                  <h4 className="text-sm font-medium text-text-muted uppercase tracking-wider mb-4">Workstation Clustering Analysis</h4>
+                <div className="bg-surface-panel border border-border-default rounded-lg p-5 shadow-panel">
+                <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-widest mb-4">Workstation Clustering Analysis</h4>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <MetricCard label="Complete (Monitor+KB+Chair)" value={result.workstations.complete} color="green" />
                     <MetricCard label="Partial (Missing Peripherals)" value={result.workstations.partial} color="amber" />

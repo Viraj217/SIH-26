@@ -9,37 +9,42 @@ export default {
     extend: {
       colors: {
         // Backgrounds
-        'surface-base': '#080b10',
-        'surface-panel': '#0e1117',
-        'surface-elevated': '#151a23',
-        'surface-hover': '#1a2030',
+        'surface-base': '#F7F9FC',
+        'surface-panel': '#FFFFFF',
+        'surface-elevated': '#F1F5F9',
+        'surface-hover': '#F8FAFC',
 
         // Borders
-        'border-subtle': '#1c2333',
-        'border-default': '#253047',
-        'border-strong': '#334059',
+        'border-subtle': '#F1F5F9',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
 
         // Accents
-        'accent-blue': '#3b82f6',
-        'accent-blue-dim': '#1d4ed8',
-        'accent-cyan': '#06b6d4',
-        'accent-cyan-dim': '#0891b2',
+        'accent-blue': '#155EEF',
+        'accent-blue-dim': '#EFF4FF',
+        'accent-cyan': '#0284C7',
+        'accent-cyan-dim': '#E0F2FE',
 
         // Semantic
-        'success': '#22c55e',
-        'success-dim': '#15803d',
-        'warning': '#f59e0b',
-        'warning-dim': '#b45309',
-        'critical': '#ef4444',
-        'critical-dim': '#b91c1c',
-        'info': '#818cf8',
-        'info-dim': '#4338ca',
+        'success': '#16834B',
+        'success-dim': '#ECFDF3',
+        'warning': '#B7791F',
+        'warning-dim': '#FEF3C7',
+        'critical': '#C53030',
+        'critical-dim': '#FEF2F2',
+        'info': '#2563EB',
+        'info-dim': '#DBEAFE',
+
+        // Brand
+        'brand-navy': '#12304A',
+        'brand-blue': '#0B2545',
+        'brand-saffron': '#F97316',
 
         // Text
-        'text-primary': '#e8edf5',
-        'text-secondary': '#94a3b8',
-        'text-muted': '#4b5a72',
-        'text-dim': '#2d3b52',
+        'text-primary': '#172033',
+        'text-secondary': '#5B6475',
+        'text-muted': '#8A94A6',
+        'text-dim': '#94A3B8',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -56,12 +61,12 @@ export default {
         'xl': '10px',
       },
       boxShadow: {
-        'panel': '0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03)',
-        'elevated': '0 4px 16px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04)',
-        'glow-blue': '0 0 20px rgba(59,130,246,0.15)',
-        'glow-cyan': '0 0 20px rgba(6,182,212,0.12)',
-        'glow-success': '0 0 16px rgba(34,197,94,0.12)',
-        'glow-critical': '0 0 16px rgba(239,68,68,0.15)',
+        'panel': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        'elevated': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+        'glow-blue': 'none',
+        'glow-cyan': 'none',
+        'glow-success': 'none',
+        'glow-critical': 'none',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -74,8 +79,6 @@ export default {
         },
       },
       backgroundImage: {
-        'grid-pattern': `linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)`,
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
       },
       backgroundSize: {

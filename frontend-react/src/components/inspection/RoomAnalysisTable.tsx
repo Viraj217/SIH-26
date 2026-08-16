@@ -14,17 +14,17 @@ export default function RoomAnalysisTable({ rooms }: RoomAnalysisTableProps) {
     <div className="w-full overflow-x-auto">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="border-b border-border-subtle bg-surface-elevated">
-            <th className="px-4 py-3 text-xs font-medium text-text-muted uppercase tracking-wider">Room ID</th>
-            <th className="px-4 py-3 text-xs font-medium text-text-muted uppercase tracking-wider">Category & Details</th>
-            <th className="px-4 py-3 text-xs font-medium text-text-muted uppercase tracking-wider">Measured Area</th>
-            <th className="px-4 py-3 text-xs font-medium text-text-muted uppercase tracking-wider">Required Norm</th>
-            <th className="px-4 py-3 text-xs font-medium text-text-muted uppercase tracking-wider">Compliance</th>
+          <tr className="border-b border-border-default bg-surface-elevated">
+            <th className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Room ID</th>
+            <th className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Category & Details</th>
+            <th className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Measured Area</th>
+            <th className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Required Norm</th>
+            <th className="px-4 py-3 text-xs font-semibold text-text-secondary uppercase tracking-wider">Compliance</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border-subtle">
+        <tbody className="divide-y divide-border-default">
           {rooms.map((r, i) => (
-            <tr key={i} className="hover:bg-surface-hover/50 transition-colors">
+            <tr key={i} className="hover:bg-surface-elevated transition-colors">
               <td className="px-4 py-3 text-sm font-mono text-text-primary">
                 {r.room_id}
               </td>

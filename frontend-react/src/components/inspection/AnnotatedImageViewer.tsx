@@ -20,11 +20,11 @@ export default function AnnotatedImageViewer({
   const [view, setView] = useState<'annotated' | 'original'>('annotated');
 
   return (
-    <div className={cn('panel overflow-hidden flex flex-col', className)}>
-      <div className="p-4 border-b border-border-subtle flex items-center justify-between bg-surface-panel">
+    <div className={cn('bg-surface-panel border border-border-default rounded-lg shadow-panel overflow-hidden flex flex-col', className)}>
+      <div className="p-4 border-b border-border-default flex items-center justify-between bg-surface-elevated">
         <div>
           <h4 className="font-medium text-text-primary text-sm flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-accent-cyan" />
+            <Sparkles className="w-4 h-4 text-accent-blue" />
             {title}
           </h4>
           <p className="text-xs text-text-muted mt-0.5">{description}</p>
@@ -56,18 +56,18 @@ export default function AnnotatedImageViewer({
         )}
       </div>
 
-      <div className="bg-black/50 flex-1 relative min-h-[300px] flex items-center justify-center p-4">
+      <div className="bg-surface-elevated flex-1 relative min-h-[300px] flex items-center justify-center p-4">
         {view === 'original' && originalUrl ? (
           <img 
             src={originalUrl} 
             alt="Original Upload" 
-            className="max-w-full max-h-[600px] object-contain rounded border border-border-strong"
+            className="max-w-full max-h-[600px] object-contain rounded border border-border-default bg-white shadow-sm"
           />
         ) : (
           <img 
             src={annotatedUrl} 
             alt="AI Annotated Output" 
-            className="max-w-full max-h-[600px] object-contain rounded border border-border-strong shadow-glow-cyan"
+            className="max-w-full max-h-[600px] object-contain rounded border border-border-default bg-white shadow-sm"
           />
         )}
       </div>

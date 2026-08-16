@@ -37,8 +37,8 @@ export default function VideoInspector() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-text-primary">EVC Video Forensic Inspector</h1>
-        <p className="text-text-secondary mt-1">Evaluates video duration compliance and applies 2D FFT frequency analysis to catch screen re-recording / Moire fraud.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">EVC Video Forensic Inspector</h1>
+        <p className="text-text-secondary mt-1 text-sm">Evaluates video duration compliance and applies 2D FFT frequency analysis to detect potential screen re-recording anomalies.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -58,7 +58,7 @@ export default function VideoInspector() {
             <button
               onClick={handleScan}
               disabled={!file || loading}
-              className="w-full mt-4 bg-accent-blue hover:bg-accent-blue-dim text-white font-medium py-2.5 rounded-md transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full mt-4 bg-accent-blue hover:opacity-90 text-white font-semibold py-2.5 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
             >
               <ShieldAlert className="w-4 h-4" />
               {loading ? 'Performing FFT Moire Analysis...' : 'Run FFT Anti-Spoof Inspection'}
@@ -68,7 +68,7 @@ export default function VideoInspector() {
 
         <div className="lg:col-span-2">
           {loading && <LoadingState title="Sampling video frames & analyzing high-frequency spectrum..." />}
-          {error && <ErrorState description={error} />}
+          {error && <ErrorState title="Error" description={error} />}
           {!loading && !error && !result && (
             <EmptyState 
               title="Awaiting Video" 
@@ -79,9 +79,9 @@ export default function VideoInspector() {
 
           {result && !loading && !error && (
             <div className="space-y-6">
-              <div className="panel p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-surface-panel border border-border-default rounded-lg p-5 shadow-panel flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-text-primary">Forensic Audit Verdict</h3>
+                  <h3 className="text-lg font-semibold text-brand-navy">Forensic Audit Verdict</h3>
                   <p className="text-sm text-text-secondary mt-1">{result.aph_clause}</p>
                 </div>
                 <StatusBadge 
@@ -114,10 +114,10 @@ export default function VideoInspector() {
                 />
               </div>
 
-              <div className={cn('panel p-5 border', result.fraud_suspected ? 'border-critical/30 bg-critical/5' : 'border-success/30 bg-success/5')}>
-                <h4 className="text-sm font-medium text-text-primary uppercase tracking-wider mb-2 flex items-center gap-2">
+              <div className={cn('bg-surface-panel border rounded-lg p-5 shadow-panel', result.fraud_suspected ? 'border-critical/20 bg-critical-dim' : 'border-success/20 bg-success-dim')}>
+                <h4 className="text-xs font-semibold text-text-primary uppercase tracking-widest mb-2 flex items-center gap-2">
                   <ShieldAlert className={cn("w-4 h-4", result.fraud_suspected ? "text-critical" : "text-success")} />
-                  Action Recommendation
+                  Evaluator Recommendation
                 </h4>
                 <p className="text-sm text-text-secondary leading-relaxed">
                   {result.recommendation}

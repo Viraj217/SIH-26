@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { AlertCircle, FileSearch, Loader2, ServerCrash } from 'lucide-react';
+import { FileSearch, Loader2, ServerCrash } from 'lucide-react';
 
 interface StateProps {
   title: string;
@@ -30,7 +30,7 @@ export function LoadingState({
   className,
 }: StateProps) {
   return (
-    <div className={cn('flex flex-col items-center justify-center p-12 text-center h-full min-h-[300px] bg-surface-panel rounded-lg border border-border-subtle', className)}>
+    <div className={cn('flex flex-col items-center justify-center p-12 text-center h-full min-h-[300px] bg-surface-panel border border-border-default rounded-lg shadow-panel', className)}>
       <Loader2 className="w-10 h-10 text-accent-blue animate-spin mb-4" />
       <h3 className="text-lg font-medium text-text-primary mb-2">{title}</h3>
       {description && <p className="text-sm text-text-muted max-w-sm">{description}</p>}

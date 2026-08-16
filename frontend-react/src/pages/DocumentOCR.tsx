@@ -7,7 +7,7 @@ import StatusBadge from '@/components/ui/StatusBadge';
 import AnnotatedImageViewer from '@/components/inspection/AnnotatedImageViewer';
 import { EmptyState, LoadingState, ErrorState } from '@/components/ui/States';
 import { FileText, CheckCircle2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+
 
 export default function DocumentOCR() {
   const [file, setFile] = useState<File | null>(null);
@@ -38,8 +38,8 @@ export default function DocumentOCR() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-text-primary">Document OCR & Integrity Audit</h1>
-        <p className="text-text-secondary mt-1">Performs blur detection, auto-deskew, denoise, and EasyOCR keyword extraction against AICTE requirements.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">Document Verification & OCR Audit</h1>
+        <p className="text-text-secondary mt-1 text-sm">Performs blur detection, auto-deskew, denoise, and EasyOCR keyword extraction against AICTE requirements.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -58,7 +58,7 @@ export default function DocumentOCR() {
             <button
               onClick={handleScan}
               disabled={!file || loading}
-              className="w-full mt-4 bg-accent-blue hover:bg-accent-blue-dim text-white font-medium py-2.5 rounded-md transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full mt-4 bg-accent-blue hover:opacity-90 text-white font-semibold py-2.5 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
             >
               <FileText className="w-4 h-4" />
               {loading ? 'Deskewing & Running OCR...' : 'Run OCR Verification'}
@@ -68,7 +68,7 @@ export default function DocumentOCR() {
 
         <div className="lg:col-span-2">
           {loading && <LoadingState title="Enhancing contrast & extracting regulatory text..." />}
-          {error && <ErrorState description={error} />}
+          {error && <ErrorState title="Error" description={error} />}
           {!loading && !error && !result && (
             <EmptyState 
               title="Awaiting Document" 
@@ -79,9 +79,9 @@ export default function DocumentOCR() {
 
           {result && !loading && !error && (
             <div className="space-y-6">
-              <div className="panel p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-surface-panel border border-border-default rounded-lg p-5 shadow-panel flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-text-primary">Audit Result</h3>
+                  <h3 className="text-lg font-semibold text-brand-navy">Audit Result</h3>
                   <p className="text-sm text-text-secondary mt-1">Action: <span className="text-text-primary font-medium">{result.action_required}</span></p>
                 </div>
                 <StatusBadge 
@@ -135,9 +135,9 @@ export default function DocumentOCR() {
                 </div>
               </div>
 
-              <div className="panel p-5">
-                <h4 className="text-sm font-medium text-text-muted uppercase tracking-wider mb-4">Extracted Text Transcript Preview</h4>
-                <div className="bg-surface-elevated border border-border-subtle rounded-md p-4 max-h-[300px] overflow-y-auto">
+              <div className="bg-surface-panel border border-border-default rounded-lg p-5 shadow-panel">
+                <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-widest mb-4">Extracted Text Transcript Preview</h4>
+                <div className="bg-surface-elevated border border-border-default rounded-lg p-4 max-h-[300px] overflow-y-auto">
                   <p className="font-mono text-sm text-text-primary whitespace-pre-wrap leading-relaxed">
                     {result.extracted_text_preview || "No text readable"}
                   </p>

@@ -18,11 +18,11 @@
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-surface-panel;
+    @apply bg-surface-elevated rounded-full;
   }
   ::-webkit-scrollbar-thumb {
     @apply bg-border-strong rounded-full;
@@ -42,14 +42,7 @@
 @layer components {
   /* Panel base */
   .panel {
-    @apply bg-surface-panel border border-border-subtle rounded-lg;
-  }
-
-  /* Subtle grid background */
-  .bg-grid {
-    background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-    background-size: 40px 40px;
+    @apply bg-surface-panel border border-border-default rounded-lg shadow-panel;
   }
 
   /* Shimmer loading skeleton */
@@ -61,7 +54,7 @@
   .status-dot {
     @apply w-2 h-2 rounded-full inline-block;
   }
-  .status-dot.online { @apply bg-success shadow-glow-success; }
+  .status-dot.online { @apply bg-success; }
   .status-dot.warning { @apply bg-warning; }
   .status-dot.offline { @apply bg-text-muted; }
 

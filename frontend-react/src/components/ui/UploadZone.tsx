@@ -1,4 +1,5 @@
-import { useState, useRef, ChangeEvent, DragEvent } from 'react';
+import { useState, useRef } from 'react';
+import type { ChangeEvent, DragEvent } from 'react';
 import { Upload, File as FileIcon, X } from 'lucide-react';
 import { cn, formatFileSize } from '@/lib/utils';
 import StatusBadge from './StatusBadge';

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 interface StatCardProps {
   title: string;
@@ -31,7 +31,7 @@ export default function StatCard({
   return (
     <div className={cn('panel p-5 flex flex-col', className)}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-medium text-text-muted">{title}</h3>
+        <h3 className="text-sm font-medium text-text-secondary">{title}</h3>
         {icon && <div className="text-text-muted/50">{icon}</div>}
       </div>
       

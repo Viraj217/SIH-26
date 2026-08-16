@@ -47,7 +47,7 @@ export default function ComplianceScore({
             r={normalizedRadius}
             cx={radius}
             cy={radius}
-            className="text-surface-elevated"
+            className="text-border-strong"
           />
         </svg>
 

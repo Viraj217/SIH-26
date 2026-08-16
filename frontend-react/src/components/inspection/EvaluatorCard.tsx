@@ -1,6 +1,6 @@
 import type { Evaluator } from '@/types/api';
 import { cn } from '@/lib/utils';
-import { Award, Briefcase, MapPin, CheckCircle2 } from 'lucide-react';
+import { Briefcase, MapPin, CheckCircle2 } from 'lucide-react';
 import StatusBadge from '../ui/StatusBadge';
 
 interface EvaluatorCardProps {
@@ -15,8 +15,8 @@ export default function EvaluatorCard({ evaluator, isTopMatch = false }: Evaluat
   return (
     <div 
       className={cn(
-        'panel flex flex-col transition-all duration-300 relative overflow-hidden',
-        isTopMatch ? 'border-accent-blue shadow-glow-blue' : 'hover:border-border-strong'
+        'bg-surface-panel border rounded-lg shadow-panel flex flex-col transition-all duration-200',
+        isTopMatch ? 'border-accent-blue shadow-elevated' : 'border-border-default hover:border-border-strong hover:shadow-elevated'
       )}
     >
       {isTopMatch && (
@@ -28,7 +28,7 @@ export default function EvaluatorCard({ evaluator, isTopMatch = false }: Evaluat
           <div>
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-text-primary text-lg">{evaluator.name}</h3>
-              {isTopMatch && <StatusBadge status="success" label="★ Best Match" size="sm" showDot={false} />}
+              {isTopMatch && <StatusBadge status="passed" label="★ Best Match" size="sm" showDot={false} />}
             </div>
             <p className="text-sm text-text-secondary flex items-center gap-1.5">
               <Briefcase className="w-3.5 h-3.5" />
@@ -40,7 +40,7 @@ export default function EvaluatorCard({ evaluator, isTopMatch = false }: Evaluat
             </p>
           </div>
           <div className="flex flex-col items-end">
-            <span className="text-2xl font-bold text-accent-cyan tracking-tight">{evaluator.overall_match_score}%</span>
+            <span className="text-2xl font-bold text-accent-blue tracking-tight">{evaluator.overall_match_score}%</span>
             <span className="text-[10px] text-text-muted uppercase tracking-widest mt-0.5">Match Score</span>
           </div>
         </div>
@@ -67,8 +67,8 @@ export default function EvaluatorCard({ evaluator, isTopMatch = false }: Evaluat
         </div>
       </div>
       
-      <div className="px-5 py-3 border-t border-border-subtle bg-surface-base flex justify-end">
-        <button className="flex items-center gap-1.5 text-sm font-medium text-text-primary bg-surface-elevated hover:bg-accent-blue hover:text-white px-4 py-1.5 rounded transition-colors border border-border-default hover:border-transparent">
+      <div className="px-5 py-3 border-t border-border-default bg-surface-elevated flex justify-end">
+        <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-accent-blue hover:opacity-90 px-4 py-1.5 rounded-lg transition-all shadow-sm">
           <CheckCircle2 className="w-4 h-4" />
           Assign Scrutiny
         </button>
