@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    @apply bg-surface-base text-text-primary;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    @apply font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-elevated rounded-full;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-strong rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+
+  /* Focus ring */
+  *:focus-visible {
+    outline: 2px solid theme('colors.accent-blue');
+    outline-offset: 2px;
+    border-radius: theme('borderRadius.sm');
+  }
+}
+
+@layer components {
+  /* Panel base */
+  .panel {
+    @apply bg-surface-panel border border-border-default rounded-lg shadow-panel;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply rounded animate-pulse bg-surface-elevated;
+  }
+
+  /* Status dot */
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+  .status-dot.online { @apply bg-success; }
+  .status-dot.warning { @apply bg-warning; }
+  .status-dot.offline { @apply bg-text-muted; }
+
+  /* Demo label */
+  .demo-label {
+    @apply text-2xs font-mono uppercase tracking-widest text-text-muted
+           border border-border-default rounded px-1.5 py-0.5;
+  }
+}

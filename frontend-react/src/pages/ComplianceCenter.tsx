@@ -1,0 +1,91 @@
+import { ShieldCheck, Database, FileSearch, BrainCircuit, Sparkles, BookOpen } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export default function ComplianceCenter() {
+  const architecture = [
+    { step: 1, title: 'AICTE APH 2024-27', icon: BookOpen, desc: 'Official regulatory guidelines and clauses' },
+    { step: 2, title: 'Document Ingestion', icon: FileSearch, desc: 'Parsing and structuring APH documents' },
+    { step: 3, title: 'Chunking & Metadata', icon: Database, desc: 'Semantic splitting of regulatory text' },
+    { step: 4, title: 'Embeddings & Neo4j', icon: BrainCircuit, desc: 'Graph-vector knowledge layer' },
+    { step: 5, title: 'Semantic Retrieval', icon: FileSearch, desc: 'Matching evidence to relevant clauses' },
+    { step: 6, title: 'Gemini Reasoning', icon: Sparkles, desc: 'LLM-based compliance evaluation' },
+    { step: 7, title: 'Explainable Output', icon: ShieldCheck, desc: 'Final recommendation with cited evidence' },
+  ];
+
+  return (
+    <div className="space-y-6 max-w-5xl">
+      {/* Page Header */}
+      <div>
+        <div className="flex items-center gap-3 mb-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-navy">Regulatory Intelligence</h1>
+          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-text-muted border border-border-default rounded bg-surface-elevated">
+            SYSTEM ARCHITECTURE
+          </span>
+        </div>
+        <p className="text-text-secondary text-sm">
+          The future RAG (Retrieval-Augmented Generation) pipeline for semantic compliance evaluation against the AICTE Approval Process Handbook.
+        </p>
+      </div>
+
+      {/* Main Architecture Panel */}
+      <div className="bg-surface-panel border border-border-default rounded-lg p-8 shadow-panel">
+        <div className="text-center mb-10">
+          <h2 className="text-lg font-bold text-brand-navy">AICTE RAG Compliance Engine</h2>
+          <p className="text-sm text-text-secondary mt-2 max-w-2xl mx-auto">
+            This module is architected to integrate with a Neo4j + LLM semantic retrieval backend. Once implemented, it will dynamically map institutional evidence against specific AICTE clauses for explainable decision support.
+          </p>
+        </div>
+
+        <div className="relative max-w-3xl mx-auto">
+          {/* Connecting Line */}
+          <div className="absolute left-[23px] top-4 bottom-8 w-0.5 bg-border-default md:left-1/2 md:-ml-[1px]"></div>
+
+          <div className="space-y-6 relative">
+            {architecture.map((item, index) => {
+              const Icon = item.icon;
+              const isEven = index % 2 === 0;
+              return (
+                <div key={item.step} className={cn('flex flex-col md:flex-row items-start md:items-center gap-6', !isEven && 'md:flex-row-reverse')}>
+                  <div className={cn('flex-1 md:text-right', !isEven && 'md:text-left')}>
+                    <div className="bg-surface-elevated border border-border-default p-4 rounded-lg shadow-sm inline-block w-full md:w-auto md:min-w-[280px]">
+                      <h3 className="font-semibold text-text-primary text-sm">{item.title}</h3>
+                      <p className="text-xs text-text-secondary mt-1">{item.desc}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-surface-base border-4 border-surface-panel shadow-sm flex items-center justify-center relative z-10 text-brand-navy">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  
+                  <div className="flex-1 hidden md:block"></div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-surface-panel border border-border-default rounded-lg p-6 shadow-panel">
+          <h3 className="text-sm font-bold text-text-primary mb-2 flex items-center gap-2">
+            <Database className="w-4 h-4 text-accent-blue" />
+            Graph-Vector Knowledge Base
+          </h3>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            By utilizing Neo4j, the system will not only perform vector similarity searches but also understand the hierarchical relationships within the AICTE handbook (e.g., Chapter ➔ Clause ➔ Sub-clause ➔ Exception).
+          </p>
+        </div>
+        
+        <div className="bg-surface-panel border border-border-default rounded-lg p-6 shadow-panel">
+          <h3 className="text-sm font-bold text-text-primary mb-2 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-success" />
+            Explainable AI (XAI)
+          </h3>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            Every compliance recommendation generated by the Gemini model will be strictly grounded with direct citations to the APH source clauses and the specific visual/documentary evidence provided.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
