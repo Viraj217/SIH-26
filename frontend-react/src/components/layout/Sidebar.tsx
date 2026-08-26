@@ -11,7 +11,9 @@ import {
   ShieldCheck, 
   Users, 
   BarChart3,
-  FlaskConical
+  FlaskConical,
+  BookOpen,
+  ClipboardCheck,
 } from 'lucide-react';
 
 interface NavItem {
@@ -29,6 +31,8 @@ const navItems: NavItem[] = [
   { name: 'Infrastructure & Asset Audit', path: '/photo', icon: Camera },
   { name: 'Unified Lab Compliance', path: '/compliance', icon: FlaskConical },
   { name: 'EVC / Video Forensics', path: '/video', icon: Video },
+  { name: 'AICTE RAG Search', path: '/rag-search', icon: BookOpen, section: 'AICTE RAG COMPLIANCE' },
+  { name: 'Institute Compliance', path: '/institute-compliance', icon: ClipboardCheck },
   { name: 'Evaluator Allocation', path: '/evaluators', icon: Users, section: 'DECISION SUPPORT' },
   { name: 'Regulatory Intelligence', path: '/compliance-center', icon: ShieldCheck },
   { name: 'Analytics', path: '/analytics', icon: BarChart3 },

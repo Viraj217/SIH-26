@@ -152,3 +152,46 @@ export interface APIError {
   message: string;
   detail?: string;
 }
+
+// ── AICTE RAG Search ─────────────────────────────────────────
+export interface RagSearchResult {
+  id: number;
+  document: string;
+  page: number | string;
+  section: string;
+  similarity: number;
+  content: string;
+}
+
+export interface RagSearchResponse {
+  question: string;
+  results: RagSearchResult[];
+}
+
+// ── Institute Compliance Evaluation ─────────────────────────
+export interface InstituteEvaluationPayload {
+  institute_name: string;
+  program: string;
+  proposed_intake: number;
+  faculty_count: number;
+  laboratory_space: string;
+  computer_infrastructure: string;
+  library_facilities: string;
+  administrative_amenities_areas: string;
+}
+
+export interface InstituteEvaluationSource {
+  id: number;
+  document: string;
+  page: number | string;
+  section: string;
+  similarity: number;
+  content: string;
+}
+
+export interface InstituteEvaluationResponse {
+  institute?: Record<string, any>;
+  analysis: string | Record<string, any>;
+  sources: InstituteEvaluationSource[];
+}
+
