@@ -34,7 +34,7 @@ const navItems: NavItem[] = [
   { name: 'AICTE RAG Search', path: '/rag-search', icon: BookOpen, section: 'AICTE RAG COMPLIANCE' },
   { name: 'Institute Compliance', path: '/institute-compliance', icon: ClipboardCheck },
   { name: 'Evaluator Allocation', path: '/evaluators', icon: Users, section: 'DECISION SUPPORT' },
-  { name: 'Regulatory Intelligence', path: '/compliance-center', icon: ShieldCheck },
+  // { name: 'Regulatory Intelligence', path: '/compliance-center', icon: ShieldCheck },
   { name: 'Analytics', path: '/analytics', icon: BarChart3 },
 ];
 
