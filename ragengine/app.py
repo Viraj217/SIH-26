@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from services.embedding_service import generate_embedding
 from services.retriever import similarity_search
+from services.rag_service import evaluate_institute
 
 from database import SessionLocal
 
@@ -25,6 +26,10 @@ app.add_middleware(
 )
 
 
+# ============================================================
+# HOME
+# ============================================================
+
 @app.get("/")
 def home():
 
@@ -32,6 +37,10 @@ def home():
         "message": "AICTE RAG API is running"
     }
 
+
+# ============================================================
+# RAW RAG SEARCH
+# ============================================================
 
 @app.post("/search")
 def search(data: dict):
@@ -89,7 +98,8 @@ def search(data: dict):
 
         sources.append({
 
-            "id": result["id"],
+            "id":
+                result["id"],
 
             "document":
                 result["document_name"],
@@ -116,8 +126,58 @@ def search(data: dict):
 
     return {
 
-        "question": question,
+        "question":
+            question,
 
-        "results": sources
+        "results":
+            sources
 
     }
+
+
+# ============================================================
+# AICTE INSTITUTE COMPLIANCE EVALUATION
+# ============================================================
+
+@app.post("/evaluate")
+def evaluate(data: dict):
+
+    # --------------------------------
+    # Required fields
+    # --------------------------------
+
+    required_fields = [
+        "program",
+        "proposed_intake",
+        "faculty_count"
+    ]
+
+
+    # --------------------------------
+    # Validate required fields
+    # --------------------------------
+
+    for field in required_fields:
+
+        if field not in data:
+
+            return {
+                "error":
+                    f"{field} is required"
+            }
+
+
+    # --------------------------------
+    # Run complete RAG + LLM pipeline
+    # --------------------------------
+
+    result = evaluate_institute(
+        data
+    )
+
+
+    # --------------------------------
+    # Return compliance result
+    # --------------------------------
+
+    return result

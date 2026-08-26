@@ -1,383 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        AICTE Compliance Assistant
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AICTE Smart Approval Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-seal">AICTE</div>
+        <div class="brand-text">
+          <strong>AICTE</strong>
+          <b>SMART APPROVAL</b>
+          <small>AI-SUPPORTED COMPLIANCE PORTAL</small>
+        </div>
+      </div>
 
-    <div class="app">
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" id="nav-search" data-page="search">
+          <span class="nav-icon">⌕</span>
+          <span>RAG Search</span>
+        </button>
+        <button class="nav-item" id="nav-evaluation" data-page="evaluation">
+          <span class="nav-icon">✓</span>
+          <span>Institute Evaluation</span>
+        </button>
+      </nav>
 
-        <!-- SIDEBAR -->
+      <div class="system-panel">
+        <p class="nav-label">SYSTEM</p>
+        <div class="system-row">
+          <i class="status-dot checking" id="sidebar-dot"></i>
+          <div>
+            <small>RAG ENGINE</small>
+            <strong id="sidebar-status">CHECKING</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
 
-        <aside class="sidebar">
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="header-left">
+          <button class="menu-button" id="menu-button" aria-label="Toggle Navigation Menu">☰</button>
+          <div>
+            <p class="header-eyebrow">AICTE / SMART APPROVAL</p>
+            <h1 class="header-title">AI-Supported Smart Approval Portal</h1>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-status">
+            <i class="status-dot checking" id="header-dot"></i>
+            <span id="header-status-text">CHECKING...</span>
+          </div>
+          <span class="gov-badge">GOVERNMENT AI SYSTEM</span>
+        </div>
+      </header>
 
-            <div class="logo">
+      <!-- MAIN CONTENT AREA -->
+      <main class="content-wrapper">
 
-                <div class="logo-icon">
-                    A
-                </div>
+        <!-- PAGE 1: RAG SEARCH -->
+        <section class="page-section active" id="search-page">
+          <div class="page-header">
+            <h2>AICTE Handbook Search</h2>
+            <p>Search the AICTE Approval Process Handbook for a particular rule, requirement, regulation, or compliance condition.</p>
+          </div>
 
-                <div>
+          <div class="card search-card">
+            <label for="query" class="input-label">Search Query</label>
+            <textarea id="query" rows="5" placeholder="Ask about a particular AICTE rule or requirement...
 
-                    <h2>AICTE</h2>
+Example:
+What are the AICTE requirements for faculty-student ratio in an undergraduate engineering programme?"></textarea>
+            
+            <div class="actions-row">
+              <button class="button primary" id="search-button">
+                <span>Search AICTE Handbook</span>
+              </button>
+              <button class="button secondary" id="clear-search">
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
 
-                    <span>
-                        Compliance Assistant
-                    </span>
-
-                </div>
-
+          <div class="results-container" id="results-container">
+            <div class="results-header" id="results-header" hidden>
+              <div>
+                <p class="section-eyebrow">SEARCH RESULTS</p>
+                <h3 id="results-count-text">0 RELEVANT CHUNKS</h3>
+              </div>
             </div>
 
+            <div id="search-results-list" class="evidence-list">
+              <!-- Search results will populate here -->
+            </div>
+          </div>
+        </section>
 
-            <div class="sidebar-section">
+        <!-- PAGE 2: INSTITUTE EVALUATION -->
+        <section class="page-section" id="evaluation-page" hidden>
+          <div class="page-header">
+            <h2>Institute Compliance Evaluation</h2>
+            <p>Submit institute information and infrastructure metrics to evaluate compliance against AICTE requirements.</p>
+          </div>
 
-                <p class="sidebar-label">
-                    ASSESSMENT
-                </p>
-
-
-                <button
-                    class="nav-item active"
-                    onclick="showAssessment()"
-                >
-
-                    <span>◈</span>
-
-                    Institute Assessment
-
-                </button>
-
-
-                <button
-                    class="nav-item"
-                    onclick="showSearch()"
-                >
-
-                    <span>⌕</span>
-
-                    Handbook Search
-
-                </button>
-
+          <form id="evaluation-form" novalidate>
+            <!-- Form Header Actions -->
+            <div class="form-actions-top">
+              <button type="button" class="button secondary" id="load-example">
+                <span>Load Example Data</span>
+              </button>
+              <button type="button" class="button secondary" id="clear-evaluation">
+                <span>Clear</span>
+              </button>
             </div>
 
-
-            <div class="sidebar-bottom">
-
-                <div class="status">
-
-                    <span class="status-dot"></span>
-
-                    RAG System Online
-
+            <!-- SECTION A: Institute Information -->
+            <div class="card form-card">
+              <h3 class="form-section-title">Institute Information</h3>
+              
+              <div class="form-grid">
+                <div class="field full-width">
+                  <label for="institute-name">Institute Name</label>
+                  <input type="text" id="institute-name" placeholder="ABC Institute of Technology">
                 </div>
 
+                <div class="field">
+                  <label for="program">Program *</label>
+                  <input type="text" id="program" placeholder="Computer Engineering" required>
+                </div>
+
+                <div class="field">
+                  <label for="proposed-intake">Proposed Intake *</label>
+                  <input type="number" id="proposed-intake" placeholder="60" min="1" required>
+                </div>
+
+                <div class="field">
+                  <label for="faculty-count">Faculty Count *</label>
+                  <input type="number" id="faculty-count" placeholder="10" min="0" required>
+                </div>
+              </div>
             </div>
 
-        </aside>
+            <!-- SECTION B: Infrastructure & Facilities -->
+            <div class="card form-card">
+              <h3 class="form-section-title">Infrastructure &amp; Facilities</h3>
 
-
-        <!-- MAIN CONTENT -->
-
-        <main class="main">
-
-
-            <!-- TOP BAR -->
-
-            <header class="topbar">
-
-                <div>
-
-                    <h1>
-                        Institute Compliance Assessment Using Rag Engine
-                    </h1>
-
-                    <p>
-                        Assess your institute against
-                        AICTE handbook requirements.
-                    </p>
-
+              <div class="form-grid">
+                <div class="field full-width">
+                  <label for="laboratory-space">Laboratory Space</label>
+                  <textarea id="laboratory-space" rows="3" placeholder="Adequate laboratory space is available for the proposed intake, including first-year laboratories and program-specific laboratories."></textarea>
                 </div>
 
-            </header>
-
-
-            <!-- ASSESSMENT PAGE -->
-
-            <section
-                id="assessmentPage"
-                class="page"
-            >
-
-
-                <div class="card">
-
-                    <div class="card-title">
-
-                        <div>
-
-                            <h2>
-                                Institute Information
-                            </h2>
-
-                            <p>
-                                Enter the details of your
-                                institute for assessment.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-grid">
-
-
-                        <div class="form-group full">
-
-                            <label>
-                                Institute Name
-                            </label>
-
-                            <input
-                                id="instituteName"
-                                type="text"
-                                placeholder="e.g. ABC Institute of Technology"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Program / Branch
-                            </label>
-
-                            <input
-                                id="program"
-                                type="text"
-                                placeholder="e.g. Computer Engineering"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Proposed Intake
-                            </label>
-
-                            <input
-                                id="intake"
-                                type="number"
-                                placeholder="e.g. 120"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Total Faculty
-                            </label>
-
-                            <input
-                                id="faculty"
-                                type="number"
-                                placeholder="e.g. 20"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Qualified Faculty
-                            </label>
-
-                            <input
-                                id="qualifiedFaculty"
-                                type="number"
-                                placeholder="e.g. 18"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Number of Laboratories
-                            </label>
-
-                            <input
-                                id="labs"
-                                type="number"
-                                placeholder="e.g. 6"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Library Books
-                            </label>
-
-                            <input
-                                id="libraryBooks"
-                                type="number"
-                                placeholder="e.g. 5000"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Built-up Area (m²)
-                            </label>
-
-                            <input
-                                id="builtUpArea"
-                                type="number"
-                                placeholder="e.g. 5000"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group full">
-
-                            <label>
-                                Additional Information
-                            </label>
-
-                            <textarea
-                                id="additionalInfo"
-                                placeholder="Enter any other information about your institute that may be relevant..."
-                            ></textarea>
-
-                        </div>
-
-
-                    </div>
-
-
-                    <button
-                        id="assessButton"
-                        class="primary-button"
-                        onclick="assessInstitute()"
-                    >
-
-                        Assess Compliance
-
-                        <span>→</span>
-
-                    </button>
-
-
+                <div class="field full-width">
+                  <label for="computer-infrastructure">Computer Infrastructure</label>
+                  <textarea id="computer-infrastructure" rows="3" placeholder="60 computers with internet connectivity and a dedicated computer centre are available."></textarea>
                 </div>
 
-
-                <!-- RESULTS -->
-
-                <div
-                    id="assessmentResults"
-                    class="results"
-                >
-
+                <div class="field full-width">
+                  <label for="library-facilities">Library Facilities</label>
+                  <textarea id="library-facilities" rows="3" placeholder="The institute has a central library with sufficient books, journals, digital resources, reading space, and seating capacity for students."></textarea>
                 </div>
 
-
-            </section>
-
-
-            <!-- SEARCH PAGE -->
-
-            <section
-                id="searchPage"
-                class="page hidden"
-            >
-
-
-                <div class="card">
-
-                    <h2>
-                        AICTE Handbook Search
-                    </h2>
-
-                    <p class="card-description">
-
-                        Search the AICTE knowledge base
-                        using semantic vector search.
-
-                    </p>
-
-
-                    <textarea
-                        id="searchQuestion"
-                        class="search-textarea"
-                        placeholder="Ask a question about AICTE requirements..."
-                    ></textarea>
-
-
-                    <button
-                        class="primary-button"
-                        onclick="searchHandbook()"
-                    >
-
-                        Search Handbook
-
-                        <span>⌕</span>
-
-                    </button>
-
+                <div class="field full-width">
+                  <label for="administrative-amenities">Administrative / Amenities Areas</label>
+                  <textarea id="administrative-amenities" rows="3" placeholder="The institute has administrative offices, faculty rooms, student amenities, common facilities, and other required administrative and supporting areas."></textarea>
                 </div>
+              </div>
+            </div>
 
+            <div class="form-submit-row">
+              <button type="submit" class="button primary large" id="evaluate-button">
+                <span>Evaluate Compliance</span>
+              </button>
+            </div>
+          </form>
 
-                <div
-                    id="searchResults"
-                    class="results"
-                ></div>
+          <!-- Evaluation Output -->
+          <div class="evaluation-container" id="evaluation-container">
+            <!-- Summary, AI Compliance Assessment & Supporting Evidence will populate here -->
+          </div>
+        </section>
 
-
-            </section>
-
-
-        </main>
-
+      </main>
     </div>
+  </div>
 
-
-    <script src="script.js"></script>
-
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
 </body>
-
 </html>
